@@ -1,0 +1,46 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Build / cache do Next
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente — NUNCA comitar
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testes / cobertura
+coverage/
+.vitest/
+
+# IDE
+.vscode/*
+!.vscode/launch.json
+.idea/
+
+# Claude Code — settings locais (não compartilhar)
+.claude/settings.local.json
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Pacotes locais
+*.tgz
+.yarn/cache
+.yarn/install-state.gz
+.pnpm-store/
+
+# Local TypeScript build info
+tsconfig.tsbuildinfo

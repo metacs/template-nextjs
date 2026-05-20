@@ -1,0 +1,49 @@
+# Stack de produção do template. O Supabase é gerenciado na nuvem,
+# então este compose sobe apenas o serviço Next.js.
+#
+# Pré-requisitos:
+#   - Arquivo .env no mesmo diretório, populado a partir de .env.example.
+#     O docker compose carrega esse arquivo automaticamente para expansão
+#     dos ${VARS} aqui embaixo (build args) e como env_file no container
+#     (variáveis server-only em runtime).
+#
+# Uso:
+#   docker compose up -d --build
+#   docker compose logs -f app
+#   docker compose down
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Passadas no build pois `next build` inlineia NEXT_PUBLIC_* no bundle.
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME}
+        NEXT_PUBLIC_APP_DESCRIPTION: ${NEXT_PUBLIC_APP_DESCRIPTION}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_RECAPTCHA_ENABLED: ${NEXT_PUBLIC_RECAPTCHA_ENABLED}
+        NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+    image: nextjs-base-template:latest
+    container_name: nextjs-base-template
+    restart: unless-stopped
+    env_file:
+      # Variáveis server-only (SUPABASE_SERVICE_ROLE_KEY, RECAPTCHA_SECRET_KEY,
+      # RECAPTCHA_MIN_SCORE). As NEXT_PUBLIC_* também ficam aqui — redundante
+      # mas inofensivo, e mantém o .env como fonte única.
+      - .env
+    ports:
+      - '3002:3000'
+    healthcheck:
+      # Bate na raiz e considera 200/3xx como saudável. Ajuste o path se
+      # você adicionar um /api/health específico depois.
+      test:
+        [
+          'CMD-SHELL',
+          'wget -qO- http://localhost:3000/ >/dev/null 2>&1 || exit 1',
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
