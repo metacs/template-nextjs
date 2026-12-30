@@ -21,19 +21,19 @@ Não rode sistema interno na Azure (e vice-versa). Em dúvida, consulte a TI.
 
 ## Stack técnica
 
-| Camada           | Ferramenta                                        |
-| ---------------- | ------------------------------------------------- |
-| Framework        | Next.js 14 (App Router)                           |
-| Linguagem        | TypeScript (strict)                               |
-| Estilo           | Tailwind CSS                                      |
-| Componentes      | shadcn/ui (Radix + class-variance-authority)      |
-| Ícones           | lucide-react                                      |
-| Formulários      | React Hook Form + Zod                             |
-| Backend          | Supabase (PostgreSQL + Auth + Storage)            |
-| Anti-bot         | Google ReCAPTCHA v3                               |
-| Testes           | Vitest + Testing Library                          |
-| Qualidade        | ESLint, Prettier, Husky, lint-staged, Commitlint  |
-| Container        | Docker (multi-stage, alpine, output `standalone`) |
+| Camada      | Ferramenta                                        |
+| ----------- | ------------------------------------------------- |
+| Framework   | Next.js 16 (App Router)                           |
+| Linguagem   | TypeScript (strict)                               |
+| Estilo      | Tailwind CSS                                      |
+| Componentes | shadcn/ui (Radix + class-variance-authority)      |
+| Ícones      | lucide-react                                      |
+| Formulários | React Hook Form + Zod                             |
+| Backend     | Supabase (PostgreSQL + Auth + Storage)            |
+| Anti-bot    | Google ReCAPTCHA v3                               |
+| Testes      | Vitest + Testing Library                          |
+| Qualidade   | ESLint, Prettier, Husky, lint-staged, Commitlint  |
+| Container   | Docker (multi-stage, alpine, output `standalone`) |
 
 ## Estrutura de pastas
 
@@ -65,7 +65,7 @@ docs/                   # decisões arquiteturais (ADR-style)
 
 ### Pré-requisitos
 
-- Node.js 20+
+- Node.js 22.13+ (a imagem Docker usa 24)
 - npm (vem com o Node)
 - Conta Supabase (provisionada pela TI)
 
@@ -100,17 +100,17 @@ docker compose logs -f app
 
 Veja `.env.example` para a lista completa. Resumo:
 
-| Variável                          | Onde       | Para quê                                  |
-| --------------------------------- | ---------- | ----------------------------------------- |
-| `NEXT_PUBLIC_APP_NAME`            | client+srv | título exibido na UI                      |
-| `NEXT_PUBLIC_APP_DESCRIPTION`     | client+srv | meta description                          |
-| `NEXT_PUBLIC_SUPABASE_URL`        | client+srv | endpoint do projeto Supabase              |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | client+srv | chave pública (RLS-bound)                 |
-| `SUPABASE_SERVICE_ROLE_KEY`       | server     | admin client — **nunca expor no client**  |
-| `NEXT_PUBLIC_RECAPTCHA_ENABLED`   | client+srv | liga/desliga ReCAPTCHA (use `false` dev)  |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`  | client+srv | site key do Google ReCAPTCHA v3           |
-| `RECAPTCHA_SECRET_KEY`            | server     | secret key (verify side)                  |
-| `RECAPTCHA_MIN_SCORE`             | server     | score mínimo aceito (0–1, default 0.5)    |
+| Variável                         | Onde       | Para quê                                 |
+| -------------------------------- | ---------- | ---------------------------------------- |
+| `NEXT_PUBLIC_APP_NAME`           | client+srv | título exibido na UI                     |
+| `NEXT_PUBLIC_APP_DESCRIPTION`    | client+srv | meta description                         |
+| `NEXT_PUBLIC_SUPABASE_URL`       | client+srv | endpoint do projeto Supabase             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`  | client+srv | chave pública (RLS-bound)                |
+| `SUPABASE_SERVICE_ROLE_KEY`      | server     | admin client — **nunca expor no client** |
+| `NEXT_PUBLIC_RECAPTCHA_ENABLED`  | client+srv | liga/desliga ReCAPTCHA (use `false` dev) |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | client+srv | site key do Google ReCAPTCHA v3          |
+| `RECAPTCHA_SECRET_KEY`           | server     | secret key (verify side)                 |
+| `RECAPTCHA_MIN_SCORE`            | server     | score mínimo aceito (0–1, default 0.5)   |
 
 > Variáveis com prefixo `NEXT_PUBLIC_` são embutidas no bundle do client
 > em build-time. **Nada sensível** pode levar esse prefixo.

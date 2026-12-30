@@ -10,8 +10,8 @@ import { cookies } from 'next/headers';
  * browser não deve falar diretamente com o Supabase para buscar dados —
  * tudo deve passar por uma camada server-side (princípio Server-First).
  */
-export function createSupabaseServerClient() {
-  const cookieStore = cookies();
+export async function createSupabaseServerClient() {
+  const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

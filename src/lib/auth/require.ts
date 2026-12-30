@@ -14,7 +14,7 @@ import type { User } from '@supabase/supabase-js';
  * `getUser()` revalida o token no Auth Server (não confiamos só no cookie).
  */
 export async function requireUser(redirectTo?: string): Promise<User> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

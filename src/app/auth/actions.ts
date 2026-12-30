@@ -16,10 +16,12 @@ import { validatePasswordPolicy } from '@/lib/auth/password-policy';
  *
  * Respeita `x-forwarded-*` para funcionar atrás de proxy/edge.
  */
-function getRequestOrigin(): string {
-  const h = headers();
+async function getRequestOrigin(): Promise<string> {
+  const h = await headers();
   const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000';
-  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
+  const proto =
+    h.get('x-forwarded-proto') ??
+    (host.startsWith('localhost') ? 'http' : 'https');
   return `${proto}://${host}`;
 }
 
@@ -59,7 +61,7 @@ export async function loginAction(
   }
 
   // 2) Autenticação Supabase server-side.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
@@ -101,12 +103,12 @@ export async function registerAction(
   // Link do e-mail aponta para a mesma origem onde o cadastro foi feito.
   // Após clicar, o usuário cai em /auth/callback?code=... que troca o
   // code pela sessão e o manda para /dashboard já autenticado.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: `${getRequestOrigin()}/auth/callback`,
+      emailRedirectTo: `${await getRequestOrigin()}/auth/callback`,
     },
   });
 
@@ -140,9 +142,9 @@ export async function forgotPasswordAction(
   // a mesma, independentemente do e-mail existir ou não, para evitar
   // user enumeration. O `redirectTo` aponta para o callback PKCE que
   // troca o `code` por sessão e empurra para /reset-password.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${getRequestOrigin()}/auth/callback?next=/reset-password`,
+    redirectTo: `${await getRequestOrigin()}/auth/callback?next=/reset-password`,
   });
 
   redirect('/login?notice=password-reset-sent');
@@ -169,7 +171,7 @@ export async function resetPasswordAction(
     return { error: GENERIC_CAPTCHA_ERROR };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // O link de recuperação cria uma sessão temporária; sem ela o reset
   // não tem como funcionar (ex: link expirado ou aberto sem cookie).
@@ -198,7 +200,7 @@ export async function resetPasswordAction(
 
 // ------------------------- LOGOUT ---------------------------------------
 export async function logoutAction() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
   revalidatePath('/', 'layout');
   redirect('/login');

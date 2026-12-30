@@ -30,3 +30,4 @@ Implicações positivas, negativas e o que isso bloqueia/permite no futuro.
 - [001 — Autenticação via Supabase Auth + RLS](./001-auth-supabase-rls.md)
 - [002 — UI com Tailwind + shadcn/ui](./002-ui-tailwind-shadcn.md)
 - [003 — Server Actions com ReCAPTCHA antes do Supabase](./003-recaptcha-before-auth.md)
+- [004 — Next 16, React 19 e Zod 4 para eliminar CVEs](./004-next-16-security-upgrade.md)

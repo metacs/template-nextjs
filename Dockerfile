@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 #
-# Build multi-stage para Next.js 14 (App Router) com output: 'standalone'.
+# Build multi-stage para Next.js 16 (App Router) com output: 'standalone'.
 #
 #   deps     -> resolve node_modules a partir do package-lock (cache-friendly).
 #   builder  -> roda `next build` recebendo NEXT_PUBLIC_* via ARG.
@@ -12,7 +12,7 @@
 #    RECAPTCHA_SECRET_KEY, etc) entram em runtime via env_file no compose.
 #  * `output: 'standalone'` está habilitado em next.config.mjs.
 
-ARG NODE_VERSION=20-alpine
+ARG NODE_VERSION=24-alpine
 
 # -------------------------- deps ---------------------------------------
 FROM node:${NODE_VERSION} AS deps
