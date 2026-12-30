@@ -21,7 +21,7 @@ Você vai me ajudar a desenvolver uma aplicação web.
 
 ## Stack técnica obrigatória
 
-- Framework: **Next.js 14+ com App Router**
+- Framework: **Next.js 16+ com App Router**
 - Linguagem: **TypeScript em modo strict**
 - Estilo: **Tailwind CSS**
 - Componentes: **shadcn/ui** (já configurado em `components.json`)
@@ -204,7 +204,7 @@ documente o trade-off.
 - **XSS**: nunca use `dangerouslySetInnerHTML` com conteúdo dinâmico
   sem sanitizar (DOMPurify ou similar). Para HTML vindo de markdown,
   use lib reputada com sanitização configurada.
-- **CSRF**: Server Actions do Next 14 já incluem proteção via origin
+- **CSRF**: Server Actions do Next já incluem proteção via origin
   check e form-data único. Se criar Route Handlers públicos com `POST`,
   exija header `Origin` igual ao host.
 - **SSRF**: ao fazer `fetch(url)` com URL vinda do usuário, mantenha
@@ -355,13 +355,13 @@ acoplamento errado — extraia o código compartilhado para `lib/`.
 
 ## Limites de tamanho
 
-| Item                     | Limite sugerido       | Quando refatorar                  |
-| ------------------------ | --------------------- | --------------------------------- |
-| Função                   | ~40 linhas            | Extraia helper em `lib/`          |
-| Componente (JSX)         | ~150 linhas           | Quebre em subcomponentes          |
-| Arquivo                  | ~300 linhas           | Split por feature/conceito        |
-| Componente com >5 props  | Repense API           | Aceite objeto ou use composição   |
-| Hook com >50 linhas      | Repense escopo        | Extraia lógica para `lib/`        |
+| Item                    | Limite sugerido | Quando refatorar                |
+| ----------------------- | --------------- | ------------------------------- |
+| Função                  | ~40 linhas      | Extraia helper em `lib/`        |
+| Componente (JSX)        | ~150 linhas     | Quebre em subcomponentes        |
+| Arquivo                 | ~300 linhas     | Split por feature/conceito      |
+| Componente com >5 props | Repense API     | Aceite objeto ou use composição |
+| Hook com >50 linhas     | Repense escopo  | Extraia lógica para `lib/`      |
 
 Limites são gatilho para **avaliar**, não para refatorar
 mecanicamente. Se o tamanho é justificado, deixe e adicione um comentário

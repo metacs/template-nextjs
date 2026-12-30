@@ -8,7 +8,7 @@ import { PASSWORD_RULES } from '@/lib/auth/password-policy';
  */
 
 export const emailSchema = z
-  .string({ required_error: 'Informe um e-mail.' })
+  .string({ error: 'Informe um e-mail.' })
   .trim()
   .min(1, 'Informe um e-mail.')
   .email('Informe um e-mail válido.');
@@ -17,7 +17,7 @@ export const passwordSchema = z.string().superRefine((value, ctx) => {
   for (const rule of PASSWORD_RULES) {
     if (!rule.test(value)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: rule.label,
       });
     }

@@ -38,13 +38,14 @@ const NOTICES: Record<
   },
 };
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: { redirectedFrom?: string; notice?: string };
+  searchParams: Promise<{ redirectedFrom?: string; notice?: string }>;
 }) {
-  const redirectTo = safeRedirectTarget(searchParams.redirectedFrom);
-  const notice = searchParams.notice ? NOTICES[searchParams.notice] : undefined;
+  const params = await searchParams;
+  const redirectTo = safeRedirectTarget(params.redirectedFrom);
+  const notice = params.notice ? NOTICES[params.notice] : undefined;
 
   return (
     <main className="grid min-h-dvh place-items-center bg-muted/40 p-4">
